@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vet Dashboard - PetConnect</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar is-primary is-fixed-top" role="navigation" aria-label="main navigation" id="navbar">
+        <div class="navbar-brand">
+            <a class="navbar-item" href="../index.html">
+                <span class="icon">
+                    <img src="../assets/images/logo.png" alt="PetConnect" width="200">
+                </span>
+
+            </a>
+            <a role="button" class="navbar-burger burger" aria-label="menu" aria-expanded="false"
+                data-target="navbarMenu" id="navbar-burger">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </a>
+        </div>
+
+        <div id="navbarMenu" class="navbar-menu">
+            <div class="navbar-start">
+                <a class="navbar-item is-active" href="dashboard-vet.html">
+                    <span class="icon">
+                        <i class="fas fa-stethoscope"></i>
+                    </span>
+                    <span>Vet Dashboard</span>
+                </a>
+                <a class="navbar-item" href="../index.html#home">
+                    <span class="icon">
+                        <i class="fas fa-home"></i>
+                    </span>
+                    <span>Home</span>
+                </a>
+            </div>
+
+            <div class="navbar-end" id="navbar-auth">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Spacer for fixed navbar -->
+    <div class="navbar-spacer"></div>
+
+    <!-- Dashboard Header -->
+    <section class="hero is-primary is-medium">
+        <div class="hero-body">
+            <div class="container">
+                <div class="columns is-vcentered">
+                    <div class="column">
+                        <h1 class="title is-2">
+                            <span class="icon is-large">
+                                <i class="fas fa-stethoscope"></i>
+                            </span>
+                            Veterinarian Dashboard
+                        </h1>
+                        <p class="subtitle is-4">Manage appointments and medical inventory</p>
+                    </div>
+                    <div class="column is-narrow">
+                        <div class="columns">
+                            <div class="column has-text-centered">
+                                <p class="heading">Today's Appointments</p>
+                                <p class="title is-3" id="todayAppointments">8</p>
+                            </div>
+                            <div class="column has-text-centered">
+                                <p class="heading">Pending Requests</p>
+                                <p class="title is-3" id="pendingRequests">3</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Dashboard Content -->
+    <section class="section">
+        <div class="container">
+            <!-- Quick Stats -->
+            <div class="columns">
+                <div class="column is-3">
+                    <div class="box has-text-centered">
+                        <div class="heading">Patients This Month</div>
+                        <div class="title is-2 has-text-primary">142</div>
+                        <div class="subtitle">
+                            <span class="has-text-success">
+                                <i class="fas fa-arrow-up"></i> +12%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-3">
+                    <div class="box has-text-centered">
+                        <div class="heading">Revenue This Month</div>
+                        <div class="title is-2 has-text-success">$8,450</div>
+                        <div class="subtitle">
+                            <span class="has-text-success">
+                                <i class="fas fa-arrow-up"></i> +8%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-3">
+                    <div class="box has-text-centered">
+                        <div class="heading">Medicine Items</div>
+                        <div class="title is-2 has-text-info">89</div>
+                        <div class="subtitle">
+                            <span class="has-text-warning">
+                                <i class="fas fa-exclamation-triangle"></i> 5 Low Stock
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-3">
+                    <div class="box has-text-centered">
+                        <div class="heading">Patient Rating</div>
+                        <div class="title is-2 has-text-warning">4.9</div>
+                        <div class="subtitle">
+                            <span class="has-text-success">
+                                <i class="fas fa-star"></i> Excellent
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="columns">
+                <div class="column">
+                    <div class="box">
+                        <div class="level">
+                            <div class="level-left">
+                                <div class="level-item">
+                                    <div>
+                                        <p class="title is-4">Quick Actions</p>
+                                        <p class="subtitle is-6">Manage your practice efficiently</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="buttons">
+                            <button class="button is-primary" onclick="showAddMedicineModal()">
+                                <span class="icon">
+                                    <i class="fas fa-plus"></i>
+                                </span>
+                                <span>Add Medicine</span>
+                            </button>
+                            <button class="button is-info" onclick="showAppointmentModal()">
+                                <span class="icon">
+                                    <i class="fas fa-calendar-plus"></i>
+                                </span>
+                                <span>Schedule Appointment</span>
+                            </button>
+                            <button class="button is-success" onclick="generateReport()">
+                                <span class="icon">
+                                    <i class="fas fa-chart-bar"></i>
+                                </span>
+                                <span>Generate Report</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Tabs -->
+            <div class="tabs is-centered is-boxed">
+                <ul>
+                    <li class="is-active" data-tab="appointments">
+                        <a>
+                            <span class="icon is-small"><i class="fas fa-calendar-alt"></i></span>
+                            <span>Appointments</span>
+                        </a>
+                    </li>
+                    <li data-tab="inventory">
+                        <a>
+                            <span class="icon is-small"><i class="fas fa-pills"></i></span>
+                            <span>Medicine Inventory</span>
+                        </a>
+                    </li>
+                    <li data-tab="patients">
+                        <a>
+                            <span class="icon is-small"><i class="fas fa-notes-medical"></i></span>
+                            <span>Patient Records</span>
+                        </a>
+                    </li>
+                    <li data-tab="analytics">
+                        <a>
+                            <span class="icon is-small"><i class="fas fa-chart-line"></i></span>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+                <!-- Appointments Tab -->
+                <div id="appointments-tab" class="tab-pane is-active">
+                    <div class="columns">
+                        <div class="column is-8">
+                            <div class="box">
+                                <div class="level">
+                                    <div class="level-left">
+                                        <h3 class="title is-4">Today's Schedule</h3>
+                                    </div>
+                                    <div class="level-right">
+                                        <div class="field has-addons">
+                                            <div class="control">
+                                                <input class="input" type="date" id="appointmentDate" value="">
+                                            </div>
+                                            <div class="control">
+                                                <button class="button is-primary" onclick="filterAppointments()">
+                                                    <span class="icon">
+                                                        <i class="fas fa-search"></i>
+                                                    </span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="appointmentsContainer">
+                                    <!-- Appointments will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column is-4">
+                            <div class="box">
+                                <h4 class="title is-5">Appointment Requests</h4>
+                                <div id="appointmentRequests">
+                                    <!-- Pending requests will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventory Tab -->
+                <div id="inventory-tab" class="tab-pane" style="display: none;">
+                    <div class="columns">
+                        <div class="column is-8">
+                            <div class="box">
+                                <div class="level">
+                                    <div class="level-left">
+                                        <h3 class="title is-4">Medicine Inventory</h3>
+                                    </div>
+                                    <div class="level-right">
+                                        <div class="field has-addons">
+                                            <div class="control">
+                                                <input class="input" type="text" id="medicineSearch"
+                                                    placeholder="Search medicines...">
+                                            </div>
+                                            <div class="control">
+                                                <button class="button is-primary" onclick="searchMedicines()">
+                                                    <span class="icon">
+                                                        <i class="fas fa-search"></i>
+                                                    </span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="table-container">
+                                    <table class="table is-fullwidth is-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Medicine Name</th>
+                                                <th>Category</th>
+                                                <th>Stock</th>
+                                                <th>Expiry Date</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="medicineTableBody">
+                                            <!-- Medicine data will be populated by JavaScript -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column is-4">
+                            <div class="box">
+                                <h4 class="title is-5">Low Stock Alerts</h4>
+                                <div id="lowStockAlerts">
+                                    <!-- Low stock items will be populated by JavaScript -->
+                                </div>
+                            </div>
+                            <div class="box">
+                                <h4 class="title is-5">Expiring Soon</h4>
+                                <div id="expiringMedicines">
+                                    <!-- Expiring medicines will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Patient Records Tab -->
+                <div id="patients-tab" class="tab-pane" style="display: none;">
+                    <div class="box">
+                        <div class="level">
+                            <div class="level-left">
+                                <h3 class="title is-4">Patient Records</h3>
+                            </div>
+                            <div class="level-right">
+                                <div class="field has-addons">
+                                    <div class="control">
+                                        <input class="input" type="text" id="patientSearch"
+                                            placeholder="Search patients...">
+                                    </div>
+                                    <div class="control">
+                                        <button class="button is-primary" onclick="searchPatients()">
+                                            <span class="icon">
+                                                <i class="fas fa-search"></i>
+                                            </span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="columns is-multiline" id="patientsContainer">
+                            <!-- Patient records will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Tab -->
+                <div id="analytics-tab" class="tab-pane" style="display: none;">
+                    <div class="columns">
+                        <div class="column is-6">
+                            <div class="box">
+                                <h4 class="title is-5">Monthly Revenue</h4>
+                                <div class="has-text-centered">
+                                    <canvas id="revenueChart" width="400" height="200"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column is-6">
+                            <div class="box">
+                                <h4 class="title is-5">Patient Demographics</h4>
+                                <div class="has-text-centered">
+                                    <canvas id="demographicsChart" width="400" height="200"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="columns">
+                        <div class="column">
+                            <div class="box">
+                                <h4 class="title is-5">Popular Services</h4>
+                                <div class="content">
+                                    <div class="level">
+                                        <div class="level-left">Vaccinations</div>
+                                        <div class="level-right"><strong>45%</strong></div>
+                                    </div>
+                                    <progress class="progress is-primary" value="45" max="100">45%</progress>
+
+                                    <div class="level">
+                                        <div class="level-left">Health Checkups</div>
+                                        <div class="level-right"><strong>30%</strong></div>
+                                    </div>
+                                    <progress class="progress is-info" value="30" max="100">30%</progress>
+
+                                    <div class="level">
+                                        <div class="level-left">Emergency Care</div>
+                                        <div class="level-right"><strong>15%</strong></div>
+                                    </div>
+                                    <progress class="progress is-warning" value="15" max="100">15%</progress>
+
+                                    <div class="level">
+                                        <div class="level-left">Surgery</div>
+                                        <div class="level-right"><strong>10%</strong></div>
+                                    </div>
+                                    <progress class="progress is-danger" value="10" max="100">10%</progress>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Medicine Modal -->
+    <div class="modal" id="addMedicineModal">
+        <div class="modal-background" onclick="closeModal('addMedicineModal')"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">Add New Medicine</p>
+                <button class="delete" onclick="closeModal('addMedicineModal')"></button>
+            </header>
+            <section class="modal-card-body">
+                <form id="addMedicineForm">
+                    <div class="field">
+                        <label class="label">Medicine Name</label>
+                        <div class="control">
+                            <input class="input" type="text" id="medicineName" placeholder="Enter medicine name"
+                                required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">Category</label>
+                        <div class="control">
+                            <div class="select is-fullwidth">
+                                <select id="medicineCategory" required>
+                                    <option value="">Select category</option>
+                                    <option value="antibiotics">Antibiotics</option>
+                                    <option value="vaccines">Vaccines</option>
+                                    <option value="pain-relief">Pain Relief</option>
+                                    <option value="vitamins">Vitamins</option>
+                                    <option value="surgery">Surgery Supplies</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">Stock Quantity</label>
+                        <div class="control">
+                            <input class="input" type="number" id="medicineStock" placeholder="Enter stock quantity"
+                                min="0" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">Unit Price ($)</label>
+                        <div class="control">
+                            <input class="input" type="number" id="medicinePrice" placeholder="Enter unit price" min="0"
+                                step="0.01" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">Expiry Date</label>
+                        <div class="control">
+                            <input class="input" type="date" id="medicineExpiry" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">Description</label>
+                        <div class="control">
+                            <textarea class="textarea" id="medicineDescription"
+                                placeholder="Medicine description and usage instructions"></textarea>
+                        </div>
+                    </div>
+                </form>
+            </section>
+            <footer class="modal-card-foot">
+                <button class="button is-success" onclick="addMedicine()">Add Medicine</button>
+                <button class="button" onclick="closeModal('addMedicineModal')">Cancel</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Schedule Appointment Modal -->
+    <div class="modal" id="scheduleAppointmentModal">
+        <div class="modal-background" onclick="closeModal('scheduleAppointmentModal')"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">Schedule Appointment</p>
+                <button class="delete" onclick="closeModal('scheduleAppointmentModal')"></button>
+            </header>
+            <section class="modal-card-body">
+                <form id="scheduleAppointmentForm">
+                    <div class="field">
+                        <label class="label">Pet Owner</label>
+                        <div class="control">
+                            <input class="input" type="text" id="ownerName" placeholder="Pet owner name" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">Pet Name</label>
+                        <div class="control">
+                            <input class="input" type="text" id="petNameAppt" placeholder="Pet name" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">Service Type</label>
+                        <div class="control">
+                            <div class="select is-fullwidth">
+                                <select id="serviceTypeAppt" required>
+                                    <option value="">Select service</option>
+                                    <option value="consultation">General Consultation</option>
+                                    <option value="vaccination">Vaccination</option>
+                                    <option value="surgery">Surgery</option>
+                                    <option value="emergency">Emergency</option>
+                                    <option value="followup">Follow-up</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">Date</label>
+                        <div class="control">
+                            <input class="input" type="date" id="appointmentDateSchedule" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">Time</label>
+                        <div class="control">
+                            <input class="input" type="time" id="appointmentTimeSchedule" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">Notes</label>
+                        <div class="control">
+                            <textarea class="textarea" id="appointmentNotesSchedule"
+                                placeholder="Appointment notes"></textarea>
+                        </div>
+                    </div>
+                </form>
+            </section>
+            <footer class="modal-card-foot">
+                <button class="button is-success" onclick="scheduleAppointment()">Schedule</button>
+                <button class="button" onclick="closeModal('scheduleAppointmentModal')">Cancel</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="content has-text-centered">
+            <div class="container">
+                <div class="columns">
+                    <div class="column is-4">
+                        <h4 class="title is-5">PetConnect</h4>
+                        <p>Your trusted platform for comprehensive pet care services.</p>
+                    </div>
+                    <div class="column is-4">
+                        <h4 class="title is-5">Quick Links</h4>
+                        <ul>
+                            <li><a href="../index.html#home">Home</a></li>
+                            <li><a href="../index.html#about">About</a></li>
+                            <li><a href="../index.html#services">Services</a></li>
+                            <li><a href="register.html">Register</a></li>
+                        </ul>
+                    </div>
+                    <div class="column is-4">
+                        <h4 class="title is-5">Contact</h4>
+                        <p>Email: info@petconnect.com</p>
+                        <p>Phone: (555) 123-4567</p>
+                    </div>
+                </div>
+                <hr>
+                <p>&copy; 2024 PetConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/dashboard-vet.js"></script>
+</body>
+
+</html>

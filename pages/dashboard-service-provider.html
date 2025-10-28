@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Provider Dashboard - PetConnect</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar is-primary is-fixed-top" role="navigation" aria-label="main navigation" id="navbar">
+        <div class="navbar-brand">
+            <a class="navbar-item" href="../index.html">
+                <span class="icon">
+                    <img src="../assets/images/logo.png" alt="PetConnect" width="200">
+                </span>
+
+            </a>
+            <a role="button" class="navbar-burger burger" aria-label="menu" aria-expanded="false"
+                data-target="navbarMenu" id="navbar-burger">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </a>
+        </div>
+
+        <div id="navbarMenu" class="navbar-menu">
+            <div class="navbar-start">
+                <a class="navbar-item is-active" href="dashboard-service-provider.html">
+                    <span class="icon">
+                        <i class="fas fa-tools"></i>
+                    </span>
+                    <span>Provider Dashboard</span>
+                </a>
+                <a class="navbar-item" href="../index.html#home">
+                    <span class="icon">
+                        <i class="fas fa-home"></i>
+                    </span>
+                    <span>Home</span>
+                </a>
+            </div>
+
+            <div class="navbar-end" id="navbar-auth">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Spacer for fixed navbar -->
+    <div class="navbar-spacer"></div>
+
+    <!-- Dashboard Header -->
+    <section class="hero is-primary is-medium">
+        <div class="hero-body">
+            <div class="container">
+                <div class="columns is-vcentered">
+                    <div class="column">
+                        <h1 class="title is-2">
+                            <span class="icon is-large">
+                                <i class="fas fa-tools"></i>
+                            </span>
+                            Service Provider Dashboard
+                        </h1>
+                        <p class="subtitle is-4">Manage your pet services and bookings</p>
+                    </div>
+                    <div class="column is-narrow">
+                        <div class="columns">
+                            <div class="column has-text-centered">
+                                <p class="heading">Active Services</p>
+                                <p class="title is-3" id="activeServices">5</p>
+                            </div>
+                            <div class="column has-text-centered">
+                                <p class="heading">Today's Bookings</p>
+                                <p class="title is-3" id="todayBookings">12</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Dashboard Content -->
+    <section class="section">
+        <div class="container">
+            <!-- Quick Stats -->
+            <div class="columns">
+                <div class="column is-3">
+                    <div class="box has-text-centered">
+                        <div class="heading">Monthly Revenue</div>
+                        <div class="title is-2 has-text-success">$3,240</div>
+                        <div class="subtitle">
+                            <span class="has-text-success">
+                                <i class="fas fa-arrow-up"></i> +18%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-3">
+                    <div class="box has-text-centered">
+                        <div class="heading">Completed Services</div>
+                        <div class="title is-2 has-text-primary">87</div>
+                        <div class="subtitle">
+                            <span class="has-text-success">
+                                <i class="fas fa-arrow-up"></i> +15%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-3">
+                    <div class="box has-text-centered">
+                        <div class="heading">Customer Rating</div>
+                        <div class="title is-2 has-text-warning">4.8</div>
+                        <div class="subtitle">
+                            <span class="has-text-success">
+                                <i class="fas fa-star"></i> Excellent
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-3">
+                    <div class="box has-text-centered">
+                        <div class="heading">Repeat Customers</div>
+                        <div class="title is-2 has-text-info">68%</div>
+                        <div class="subtitle">
+                            <span class="has-text-success">
+                                <i class="fas fa-heart"></i> High Loyalty
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="columns">
+                <div class="column">
+                    <div class="box">
+                        <div class="level">
+                            <div class="level-left">
+                                <div class="level-item">
+                                    <div>
+                                        <p class="title is-4">Quick Actions</p>
+                                        <p class="subtitle is-6">Manage your services efficiently</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="buttons">
+                            <button class="button is-primary" onclick="showAddServiceModal()">
+                                <span class="icon">
+                                    <i class="fas fa-plus"></i>
+                                </span>
+                                <span>Add New Service</span>
+                            </button>
+                            <button class="button is-info" onclick="showManageBookingsModal()">
+                                <span class="icon">
+                                    <i class="fas fa-calendar-check"></i>
+                                </span>
+                                <span>Manage Bookings</span>
+                            </button>
+                            <button class="button is-success" onclick="generateEarningsReport()">
+                                <span class="icon">
+                                    <i class="fas fa-chart-bar"></i>
+                                </span>
+                                <span>Earnings Report</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Tabs -->
+            <div class="tabs is-centered is-boxed">
+                <ul>
+                    <li class="is-active" data-tab="services">
+                        <a>
+                            <span class="icon is-small"><i class="fas fa-briefcase"></i></span>
+                            <span>My Services</span>
+                        </a>
+                    </li>
+                    <li data-tab="bookings">
+                        <a>
+                            <span class="icon is-small"><i class="fas fa-calendar-alt"></i></span>
+                            <span>Bookings</span>
+                        </a>
+                    </li>
+                    <li data-tab="customers">
+                        <a>
+                            <span class="icon is-small"><i class="fas fa-users"></i></span>
+                            <span>Customers</span>
+                        </a>
+                    </li>
+                    <li data-tab="analytics">
+                        <a>
+                            <span class="icon is-small"><i class="fas fa-chart-line"></i></span>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+                <!-- My Services Tab -->
+                <div id="services-tab" class="tab-pane is-active">
+                    <div class="columns">
+                        <div class="column is-8">
+                            <div class="box">
+                                <div class="level">
+                                    <div class="level-left">
+                                        <h3 class="title is-4">Your Services</h3>
+                                    </div>
+                                    <div class="level-right">
+                                        <div class="field has-addons">
+                                            <div class="control">
+                                                <div class="select">
+                                                    <select id="serviceFilter">
+                                                        <option value="all">All Services</option>
+                                                        <option value="training">Training</option>
+                                                        <option value="grooming">Grooming</option>
+                                                        <option value="hosting">Pet Hosting</option>
+                                                        <option value="walking">Dog Walking</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="control">
+                                                <button class="button is-primary" onclick="filterServices()">
+                                                    <span class="icon">
+                                                        <i class="fas fa-filter"></i>
+                                                    </span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="columns is-multiline" id="servicesContainer">
+                                    <!-- Services will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column is-4">
+                            <div class="box">
+                                <h4 class="title is-5">Service Categories</h4>
+                                <div class="content">
+                                    <div class="level">
+                                        <div class="level-left">
+                                            <span class="icon has-text-info">
+                                                <i class="fas fa-graduation-cap"></i>
+                                            </span>
+                                            <span>Pet Training</span>
+                                        </div>
+                                        <div class="level-right">
+                                            <span class="tag is-primary">2</span>
+                                        </div>
+                                    </div>
+                                    <div class="level">
+                                        <div class="level-left">
+                                            <span class="icon has-text-success">
+                                                <i class="fas fa-cut"></i>
+                                            </span>
+                                            <span>Pet Grooming</span>
+                                        </div>
+                                        <div class="level-right">
+                                            <span class="tag is-primary">2</span>
+                                        </div>
+                                    </div>
+                                    <div class="level">
+                                        <div class="level-left">
+                                            <span class="icon has-text-warning">
+                                                <i class="fas fa-home"></i>
+                                            </span>
+                                            <span>Pet Hosting</span>
+                                        </div>
+                                        <div class="level-right">
+                                            <span class="tag is-primary">1</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="box">
+                                <h4 class="title is-5">Recent Reviews</h4>
+                                <div id="recentReviews">
+                                    <!-- Reviews will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bookings Tab -->
+                <div id="bookings-tab" class="tab-pane" style="display: none;">
+                    <div class="columns">
+                        <div class="column is-8">
+                            <div class="box">
+                                <div class="level">
+                                    <div class="level-left">
+                                        <h3 class="title is-4">Upcoming Bookings</h3>
+                                    </div>
+                                    <div class="level-right">
+                                        <div class="field has-addons">
+                                            <div class="control">
+                                                <input class="input" type="date" id="bookingDate" value="">
+                                            </div>
+                                            <div class="control">
+                                                <button class="button is-primary" onclick="filterBookings()">
+                                                    <span class="icon">
+                                                        <i class="fas fa-search"></i>
+                                                    </span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="table-container">
+                                    <table class="table is-fullwidth is-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Pet Owner</th>
+                                                <th>Pet Name</th>
+                                                <th>Service</th>
+                                                <th>Date & Time</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="bookingsTableBody">
+                                            <!-- Bookings will be populated by JavaScript -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column is-4">
+                            <div class="box">
+                                <h4 class="title is-5">Booking Requests</h4>
+                                <div id="bookingRequests">
+                                    <!-- Booking requests will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customers Tab -->
+                <div id="customers-tab" class="tab-pane" style="display: none;">
+                    <div class="box">
+                        <div class="level">
+                            <div class="level-left">
+                                <h3 class="title is-4">Your Customers</h3>
+                            </div>
+                            <div class="level-right">
+                                <div class="field has-addons">
+                                    <div class="control">
+                                        <input class="input" type="text" id="customerSearch"
+                                            placeholder="Search customers...">
+                                    </div>
+                                    <div class="control">
+                                        <button class="button is-primary" onclick="searchCustomers()">
+                                            <span class="icon">
+                                                <i class="fas fa-search"></i>
+                                            </span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="columns is-multiline" id="customersContainer">
+                            <!-- Customer data will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Tab -->
+                <div id="analytics-tab" class="tab-pane" style="display: none;">
+                    <div class="columns">
+                        <div class="column is-6">
+                            <div class="box">
+                                <h4 class="title is-5">Monthly Earnings</h4>
+                                <div class="has-text-centered">
+                                    <canvas id="earningsChart" width="400" height="200"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column is-6">
+                            <div class="box">
+                                <h4 class="title is-5">Service Popularity</h4>
+                                <div class="has-text-centered">
+                                    <canvas id="popularityChart" width="400" height="200"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="columns">
+                        <div class="column is-6">
+                            <div class="box">
+                                <h4 class="title is-5">Service Performance</h4>
+                                <div class="content">
+                                    <div class="level">
+                                        <div class="level-left">Pet Training</div>
+                                        <div class="level-right"><strong>92%</strong></div>
+                                    </div>
+                                    <progress class="progress is-primary" value="92" max="100">92%</progress>
+
+                                    <div class="level">
+                                        <div class="level-left">Pet Grooming</div>
+                                        <div class="level-right"><strong>88%</strong></div>
+                                    </div>
+                                    <progress class="progress is-info" value="88" max="100">88%</progress>
+
+                                    <div class="level">
+                                        <div class="level-left">Pet Hosting</div>
+                                        <div class="level-right"><strong>95%</strong></div>
+                                    </div>
+                                    <progress class="progress is-success" value="95" max="100">95%</progress>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column is-6">
+                            <div class="box">
+                                <h4 class="title is-5">Customer Satisfaction</h4>
+                                <div class="content">
+                                    <div class="notification is-success is-light">
+                                        <div class="level">
+                                            <div class="level-left">
+                                                <strong>Excellent (5 stars)</strong>
+                                            </div>
+                                            <div class="level-right">
+                                                <strong>65%</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="notification is-primary is-light">
+                                        <div class="level">
+                                            <div class="level-left">
+                                                <strong>Good (4 stars)</strong>
+                                            </div>
+                                            <div class="level-right">
+                                                <strong>28%</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="notification is-warning is-light">
+                                        <div class="level">
+                                            <div class="level-left">
+                                                <strong>Average (3 stars)</strong>
+                                            </div>
+                                            <div class="level-right">
+                                                <strong>7%</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Service Modal -->
+    <div class="modal" id="addServiceModal">
+        <div class="modal-background" onclick="closeModal('addServiceModal')"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">Add New Service</p>
+                <button class="delete" onclick="closeModal('addServiceModal')"></button>
+            </header>
+            <section class="modal-card-body">
+                <form id="addServiceForm">
+                    <div class="field">
+                        <label class="label">Service Name</label>
+                        <div class="control">
+                            <input class="input" type="text" id="serviceName" placeholder="Enter service name" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">Category</label>
+                        <div class="control">
+                            <div class="select is-fullwidth">
+                                <select id="serviceCategory" required>
+                                    <option value="">Select category</option>
+                                    <option value="training">Pet Training</option>
+                                    <option value="grooming">Pet Grooming</option>
+                                    <option value="hosting">Pet Hosting</option>
+                                    <option value="walking">Dog Walking</option>
+                                    <option value="sitting">Pet Sitting</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">Price ($)</label>
+                        <div class="control">
+                            <input class="input" type="number" id="servicePrice" placeholder="Enter price" min="0"
+                                step="0.01" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">Duration (minutes)</label>
+                        <div class="control">
+                            <input class="input" type="number" id="serviceDuration"
+                                placeholder="Enter duration in minutes" min="15" step="15" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">Description</label>
+                        <div class="control">
+                            <textarea class="textarea" id="serviceDescription" placeholder="Describe your service..."
+                                required></textarea>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">Available Days</label>
+                        <div class="control">
+                            <label class="checkbox">
+                                <input type="checkbox" value="monday" name="availableDays"> Monday
+                            </label>
+                            <br>
+                            <label class="checkbox">
+                                <input type="checkbox" value="tuesday" name="availableDays"> Tuesday
+                            </label>
+                            <br>
+                            <label class="checkbox">
+                                <input type="checkbox" value="wednesday" name="availableDays"> Wednesday
+                            </label>
+                            <br>
+                            <label class="checkbox">
+                                <input type="checkbox" value="thursday" name="availableDays"> Thursday
+                            </label>
+                            <br>
+                            <label class="checkbox">
+                                <input type="checkbox" value="friday" name="availableDays"> Friday
+                            </label>
+                            <br>
+                            <label class="checkbox">
+                                <input type="checkbox" value="saturday" name="availableDays"> Saturday
+                            </label>
+                            <br>
+                            <label class="checkbox">
+                                <input type="checkbox" value="sunday" name="availableDays"> Sunday
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </section>
+            <footer class="modal-card-foot">
+                <button class="button is-success" onclick="addService()">Add Service</button>
+                <button class="button" onclick="closeModal('addServiceModal')">Cancel</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="content has-text-centered">
+            <div class="container">
+                <div class="columns">
+                    <div class="column is-4">
+                        <h4 class="title is-5">PetConnect</h4>
+                        <p>Your trusted platform for comprehensive pet care services.</p>
+                    </div>
+                    <div class="column is-4">
+                        <h4 class="title is-5">Quick Links</h4>
+                        <ul>
+                            <li><a href="../index.html#home">Home</a></li>
+                            <li><a href="../index.html#about">About</a></li>
+                            <li><a href="../index.html#services">Services</a></li>
+                            <li><a href="register.html">Register</a></li>
+                        </ul>
+                    </div>
+                    <div class="column is-4">
+                        <h4 class="title is-5">Contact</h4>
+                        <p>Email: info@petconnect.com</p>
+                        <p>Phone: (555) 123-4567</p>
+                    </div>
+                </div>
+                <hr>
+                <p>&copy; 2024 PetConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/dashboard-service-provider.js"></script>
+</body>
+
+</html>

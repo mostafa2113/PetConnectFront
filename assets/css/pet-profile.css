@@ -1,0 +1,14 @@
+/* Pet Profile Page Specific Styles */
+
+.content-section {
+    margin-top: 2rem;
+}
+
+.menu-list a.is-active {
+    background-color: #00d1b2;
+    color: #fff;
+}
+
+#user-avatar-dropdown .navbar-link {
+    padding-right: 2.5em;
+}

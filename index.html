@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetConnect - Your Pet Care Solution</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar is-primary is-fixed-top" role="navigation" aria-label="main navigation" id="navbar">
+        <div class="navbar-brand">
+            <a class="navbar-item" href="index.html">
+                <span class="icon">
+                    <img src="assets/images/logo.png" alt="PetConnect" width="200">
+                </span>
+            </a>
+            <a role="button" class="navbar-burger burger" aria-label="menu" aria-expanded="false"
+                data-target="navbarMenu" id="navbar-burger">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </a>
+        </div>
+
+        <div id="navbarMenu" class="navbar-menu">
+            <div class="navbar-start">
+                <a class="navbar-item" href="#home">
+                    <span class="icon">
+                        <i class="fas fa-home"></i>
+                    </span>
+                    <span>Home</span>
+                </a>
+                <a class="navbar-item" href="#about">
+                    <span class="icon">
+                        <i class="fas fa-info-circle"></i>
+                    </span>
+                    <span>About</span>
+                </a>
+                <a class="navbar-item" href="#services">
+                    <span class="icon">
+                        <i class="fas fa-briefcase"></i>
+                    </span>
+                    <span>Services</span>
+                </a>
+            </div>
+
+            <div class="navbar-end" id="navbar-auth">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Spacer for fixed navbar -->
+    <div class="navbar-spacer"></div>
+
+    <!-- Hero Section -->
+    <section class="hero is-half-desktop" id="home">
+        <div class="hero-body">
+            <div class="container">
+                <div class="columns is-vcentered">
+                    <div class="column is-half">
+                        <h1 class="title is-1">
+                            Welcome to PetConnect
+                        </h1>
+                        <p class="subtitle is-4">
+                            Connecting pet owners, veterinarians, and service providers for comprehensive pet care
+                        </p>
+                        <div class="buttons">
+                            <a class="button is-primary is-medium" href="pages/register.html">
+                                <strong>Get Started</strong>
+                            </a>
+                            <a class="button is-light is-medium" href="#about">
+                                Learn More
+                            </a>
+                        </div>
+                    </div>
+                    <div class="column is-half">
+                        <figure class="image">
+                            <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                alt="Happy pets">
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="has-text-centered mb-6">
+                <h2 class="title is-2">About PetConnect</h2>
+                <p class="subtitle is-5">Building a community for better pet care</p>
+            </div>
+            <div class="columns">
+                <div class="column is-4">
+                    <div class="card">
+                        <div class="card-content has-text-centered">
+                            <div class="mb-4">
+                                <i class="fas fa-heart fa-3x has-text-primary"></i>
+                            </div>
+                            <h3 class="title is-4">Our Mission</h3>
+                            <p>To create a comprehensive platform that connects pet owners with trusted veterinarians
+                                and service providers, ensuring every pet receives the best care possible.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-4">
+                    <div class="card">
+                        <div class="card-content has-text-centered">
+                            <div class="mb-4">
+                                <i class="fas fa-users fa-3x has-text-primary"></i>
+                            </div>
+                            <h3 class="title is-4">Our Community</h3>
+                            <p>Join thousands of pet owners, certified veterinarians, and professional service providers
+                                who trust PetConnect for their pet care needs.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-4">
+                    <div class="card">
+                        <div class="card-content has-text-centered">
+                            <div class="mb-4">
+                                <i class="fas fa-shield-alt fa-3x has-text-primary"></i>
+                            </div>
+                            <h3 class="title is-4">Trust & Safety</h3>
+                            <p>All our veterinarians and service providers are verified and certified, ensuring your
+                                pets receive care from qualified professionals.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section has-background-light" id="services">
+        <div class="container">
+            <div class="has-text-centered mb-6">
+                <h2 class="title is-2">Our Services</h2>
+                <p class="subtitle is-5">Everything your pet needs in one place</p>
+            </div>
+            <div class="columns is-multiline">
+                <div class="column is-6-tablet is-4-desktop">
+                    <div class="box">
+                        <div class="media">
+                            <div class="media-left">
+                                <figure class="image is-64x64">
+                                    <i class="fas fa-stethoscope fa-2x has-text-primary"></i>
+                                </figure>
+                            </div>
+                            <div class="media-content">
+                                <h4 class="title is-5">Veterinary Care</h4>
+                                <p>Connect with certified veterinarians for regular checkups, vaccinations, and
+                                    emergency care.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-6-tablet is-4-desktop">
+                    <div class="box">
+                        <div class="media">
+                            <div class="media-left">
+                                <figure class="image is-64x64">
+                                    <i class="fas fa-cut fa-2x has-text-primary"></i>
+                                </figure>
+                            </div>
+                            <div class="media-content">
+                                <h4 class="title is-5">Grooming Services</h4>
+                                <p>Professional grooming services to keep your pets clean, healthy, and looking their
+                                    best.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-6-tablet is-4-desktop">
+                    <div class="box">
+                        <div class="media">
+                            <div class="media-left">
+                                <figure class="image is-64x64">
+                                    <i class="fas fa-home fa-2x has-text-primary"></i>
+                                </figure>
+                            </div>
+                            <div class="media-content">
+                                <h4 class="title is-5">Pet Sitting</h4>
+                                <p>Trusted pet sitters and boarding services for when you're away from home.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-6-tablet is-4-desktop">
+                    <div class="box">
+                        <div class="media">
+                            <div class="media-left">
+                                <figure class="image is-64x64">
+                                    <i class="fas fa-graduation-cap fa-2x has-text-primary"></i>
+                                </figure>
+                            </div>
+                            <div class="media-content">
+                                <h4 class="title is-5">Training</h4>
+                                <p>Professional pet training services to help your furry friends learn good behavior.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-6-tablet is-4-desktop">
+                    <div class="box">
+                        <div class="media">
+                            <div class="media-left">
+                                <figure class="image is-64x64">
+                                    <i class="fas fa-running fa-2x has-text-primary"></i>
+                                </figure>
+                            </div>
+                            <div class="media-content">
+                                <h4 class="title is-5">Dog Walking</h4>
+                                <p>Regular walking services to keep your dogs active and healthy.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="column is-6-tablet is-4-desktop">
+                    <div class="box">
+                        <div class="media">
+                            <div class="media-left">
+                                <figure class="image is-64x64">
+                                    <i class="fas fa-ambulance fa-2x has-text-primary"></i>
+                                </figure>
+                            </div>
+                            <div class="media-content">
+                                <h4 class="title is-5">Emergency Care</h4>
+                                <p>24/7 emergency veterinary services for urgent pet health situations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="content has-text-centered">
+            <div class="container">
+                <div class="columns">
+                    <div class="column is-4">
+                        <h4 class="title is-5">PetConnect</h4>
+                        <p>Your trusted platform for comprehensive pet care services.</p>
+                    </div>
+                    <div class="column is-4">
+                        <h4 class="title is-5">Quick Links</h4>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#services">Services</a></li>
+                            <li><a href="pages/register.html">Register</a></li>
+                        </ul>
+                    </div>
+                    <div class="column is-4">
+                        <h4 class="title is-5">Contact</h4>
+                        <p>Email: info@petconnect.com</p>
+                        <p>Phone: (555) 123-4567</p>
+                        <div class="social-icons mt-3">
+                            <a class="button is-small is-outlined" href="#">
+                                <i class="fab fa-facebook has-text-black"></i>
+                            </a>
+                            <a class="button is-small is-outlined" href="#">
+                                <i class="fab fa-twitter has-text-black"></i>
+                            </a>
+                            <a class="button is-small is-outlined" href="#">
+                                <i class="fab fa-instagram has-text-black"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <p>&copy; 2024 PetConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>

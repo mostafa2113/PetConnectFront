@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - PetConnect</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar is-primary is-fixed-top" role="navigation" aria-label="main navigation" id="navbar">
+        <div class="navbar-brand">
+            <a class="navbar-item" href="../index.html">
+                <span class="icon">
+                    <img src="../assets/images/logo.png" alt="PetConnect" width="200">
+                </span>
+            </a>
+            <a role="button" class="navbar-burger burger" aria-label="menu" aria-expanded="false" data-target="navbarMenu" id="navbar-burger">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </a>
+        </div>
+
+        <div id="navbarMenu" class="navbar-menu">
+            <div class="navbar-start">
+                <a class="navbar-item" href="../index.html#home">
+                    <span class="icon">
+                        <i class="fas fa-home"></i>
+                    </span>
+                    <span>Home</span>
+                </a>
+                <a class="navbar-item" href="../index.html#about">
+                    <span class="icon">
+                        <i class="fas fa-info-circle"></i>
+                    </span>
+                    <span>About</span>
+                </a>
+                <a class="navbar-item" href="../index.html#services">
+                    <span class="icon">
+                        <i class="fas fa-briefcase"></i>
+                    </span>
+                    <span>Services</span>
+                </a>
+            </div>
+
+            <div class="navbar-end" id="navbar-auth">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Spacer for fixed navbar -->
+    <div class="navbar-spacer"></div>
+
+    <!-- Login Section -->
+    <section class="section">
+        <div class="container">
+            <div class="columns is-centered">
+                <div class="column is-one-third">
+                    <div class="box">
+                        <div class="has-text-centered mb-5">
+                            <h1 class="title is-3">Welcome Back</h1>
+                            <p class="subtitle is-6">Sign in to your PetConnect account</p>
+                        </div>
+
+                        <form id="loginForm">
+                            <!-- Email Field -->
+                            <div class="field">
+                                <label class="label">Email</label>
+                                <div class="control has-icons-left">
+                                    <input class="input" type="email" id="email" name="email" placeholder="your@email.com" required>
+                                    <span class="icon is-small is-left">
+                                        <i class="fas fa-envelope"></i>
+                                    </span>
+                                </div>
+                                <p class="help is-danger" id="emailError" style="display: none;"></p>
+                            </div>
+
+                            <!-- Password Field -->
+                            <div class="field">
+                                <label class="label">Password</label>
+                                <div class="control has-icons-left">
+                                    <input class="input" type="password" id="password" name="password" placeholder="Password" required>
+                                    <span class="icon is-small is-left">
+                                        <i class="fas fa-lock"></i>
+                                    </span>
+                                </div>
+                                <p class="help is-danger" id="passwordError" style="display: none;"></p>
+                            </div>
+
+                            <!-- Remember Me -->
+                            <div class="field">
+                                <div class="control">
+                                    <label class="checkbox">
+                                        <input type="checkbox" id="rememberMe" name="rememberMe">
+                                        Remember me
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="field">
+                                <div class="control">
+                                    <button class="button is-primary is-fullwidth is-medium" type="submit" id="submitBtn">
+                                        <span class="icon">
+                                            <i class="fas fa-sign-in-alt"></i>
+                                        </span>
+                                        <span>Sign In</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Forgot Password -->
+                            <div class="has-text-centered mt-3">
+                                <a href="#" class="has-text-primary">Forgot your password?</a>
+                            </div>
+
+                            <!-- Register Link -->
+                            <div class="has-text-centered mt-4">
+                                <p>Don't have an account? <a href="register.html" class="has-text-primary">Create one here</a></p>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Quick Access Cards -->
+                    <div class="columns is-multiline mt-5">
+                        <div class="column is-12">
+                            <h3 class="title is-6 has-text-centered">Quick Access</h3>
+                        </div>
+                        <div class="column is-4">
+                            <div class="card">
+                                <div class="card-content has-text-centered">
+                                    <div class="mb-2">
+                                        <i class="fas fa-heart has-text-primary"></i>
+                                    </div>
+                                    <p class="is-size-7">Pet Owners</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column is-4">
+                            <div class="card">
+                                <div class="card-content has-text-centered">
+                                    <div class="mb-2">
+                                        <i class="fas fa-stethoscope has-text-primary"></i>
+                                    </div>
+                                    <p class="is-size-7">Veterinarians</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column is-4">
+                            <div class="card">
+                                <div class="card-content has-text-centered">
+                                    <div class="mb-2">
+                                        <i class="fas fa-tools has-text-primary"></i>
+                                    </div>
+                                    <p class="is-size-7">Service Providers</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="content has-text-centered">
+            <div class="container">
+                <div class="columns">
+                    <div class="column is-4">
+                        <h4 class="title is-5">PetConnect</h4>
+                        <p>Your trusted platform for comprehensive pet care services.</p>
+                    </div>
+                    <div class="column is-4">
+                        <h4 class="title is-5">Quick Links</h4>
+                        <ul>
+                            <li><a href="../index.html#home">Home</a></li>
+                            <li><a href="../index.html#about">About</a></li>
+                            <li><a href="../index.html#services">Services</a></li>
+                            <li><a href="register.html">Register</a></li>
+                        </ul>
+                    </div>
+                    <div class="column is-4">
+                        <h4 class="title is-5">Contact</h4>
+                        <p>Email: info@petconnect.com</p>
+                        <p>Phone: (555) 123-4567</p>
+                        <div class="social-icons mt-3">
+                            <a class="button is-small is-outlined" href="#">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            <a class="button is-small is-outlined" href="#">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a class="button is-small is-outlined" href="#">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <p>&copy; 2024 PetConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Profile - PetConnect</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/pet-profile.css">
+    <style>
+        /* Fix profile menu hover colors */
+        .navbar-dropdown {
+            background-color: #ffffff !important;
+            border: 1px solid #dbdbdb !important;
+            box-shadow: 0 8px 16px rgba(10, 10, 10, 0.1) !important;
+        }
+
+        .navbar-dropdown .navbar-item {
+            color: #4a4a4a !important;
+            padding: 0.75rem 1rem !important;
+        }
+
+        .navbar-dropdown .navbar-item:hover {
+            background-color: #f5f5f5 !important;
+            color: var(--primary-color) !important;
+        }
+
+        .navbar-dropdown .navbar-item .icon {
+            color: inherit !important;
+        }
+
+        .navbar-dropdown .navbar-item:hover .icon {
+            color: var(--primary-color) !important;
+        }
+
+        /* Ensure dropdown appears above other content */
+        .navbar-item.has-dropdown {
+            z-index: 1001;
+        }
+
+        .navbar-dropdown {
+            z-index: 1000;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar is-primary is-fixed-top" role="navigation" aria-label="main navigation" id="navbar">
+        <div class="navbar-brand">
+            <a class="navbar-item" href="../index.html">
+                <span class="icon">
+                    <img src="../assets/images/logo.png" alt="PetConnect" width="200">
+                </span>
+            </a>
+            <a role="button" class="navbar-burger burger" aria-label="menu" aria-expanded="false"
+                data-target="navbarMenu" id="navbar-burger">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </a>
+        </div>
+
+        <div id="navbarMenu" class="navbar-menu">
+            <div class="navbar-start">
+                <a class="navbar-item" href="dashboard-pet-owner.html">
+                    <span class="icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </span>
+                    <span>Dashboard</span>
+                </a>
+                <a class="navbar-item" href="../index.html#home">
+                    <span class="icon">
+                        <i class="fas fa-home"></i>
+                    </span>
+                    <span>Home</span>
+                </a>
+            </div>
+
+            <div class="navbar-end">
+                <div class="navbar-item has-dropdown is-hoverable" id="user-avatar-dropdown">
+                    <a class="navbar-link is-arrowless">
+                        <figure class="image is-32x32">
+                            <img class="is-rounded" src="https://i.pravatar.cc/150?u=a042581f4e29026704d"
+                                alt="User Avatar">
+                        </figure>
+                    </a>
+                    <div class="navbar-dropdown has-text-primary is-right">
+                        <a class="navbar-item">
+                            <span class="icon">
+                                <i class="fas fa-cog"></i>
+                            </span>
+                            <span>Settings</span>
+                        </a>
+                        <a class="navbar-item">
+                            <span class="icon">
+                                <i class="fas fa-sign-out-alt"></i>
+                            </span>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Spacer for fixed navbar -->
+    <div class="navbar-spacer"></div>
+
+    <!-- Pet Profile Section -->
+    <section class="section">
+        <div class="container">
+            <div class="columns">
+                <!-- Sidebar -->
+                <div class="column is-3">
+                    <aside class="menu">
+                        <p class="menu-label">
+                            Pet Profile
+                        </p>
+                        <ul class="menu-list">
+                            <li><a class="is-active" href="#illness-history">Illness History</a></li>
+                            <li><a href="#vaccines">Vaccines</a></li>
+                        </ul>
+                    </aside>
+                </div>
+
+                <!-- Main Content -->
+                <div class="column is-9">
+                    <div class="box">
+                        <div class="media">
+                            <div class="media-left">
+                                <figure class="image is-128x128">
+                                    <img src="https://placedog.net/500/500" alt="Pet Avatar">
+                                </figure>
+                            </div>
+                            <div class="media-content">
+                                <p class="title is-4">Buddy</p>
+                                <p class="subtitle is-6">Golden Retriever</p>
+                                <p><strong>Age:</strong> 5 years</p>
+                                <p><strong>Gender:</strong> Male</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Illness History -->
+                    <div id="illness-history" class="content-section">
+                        <h3 class="title is-4">Illness History</h3>
+                        <div class="box">
+                            <p>No recorded illnesses.</p>
+                        </div>
+                    </div>
+
+                    <!-- Vaccines -->
+                    <div id="vaccines" class="content-section" style="display: none;">
+                        <h3 class="title is-4">Vaccines</h3>
+                        <div class="box">
+                            <ul>
+                                <li>Rabies - 01/15/2023</li>
+                                <li>Distemper - 01/15/2023</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="content has-text-centered">
+            <p>
+                <strong>PetConnect</strong> by <a href="https://jgthms.com">Jeremy Thomas</a>. The source code is
+                licensed
+                <a href="http://opensource.org/licenses/mit-license.php">MIT</a>. The website content
+                is licensed <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY NC SA 4.0</a>.
+            </p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/pet-profile.js"></script>
+</body>
+
+</html>

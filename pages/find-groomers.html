@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Pet Groomers - PetConnect</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        .groomer-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .groomer-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .rating-stars {
+            color: #ffdd57;
+        }
+        .distance-badge {
+            background: linear-gradient(45deg, #00d1b2, #3273dc);
+            color: white;
+        }
+        .service-tag {
+            margin: 0.2rem;
+        }
+        .map-container {
+            height: 300px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .search-controls {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .location-input {
+            position: relative;
+        }
+        .location-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #dbdbdb;
+            border-top: none;
+            border-radius: 0 0 4px 4px;
+            z-index: 100;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .suggestion-item {
+            padding: 0.75rem;
+            cursor: pointer;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        .suggestion-item:hover {
+            background: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar is-primary is-fixed-top" role="navigation" aria-label="main navigation" id="navbar">
+        <div class="navbar-brand">
+            <a class="navbar-item" href="../index.html">
+                <span class="icon">
+                    <img src="../assets/images/logo.png" alt="PetConnect" width="200">
+                </span>
+            </a>
+            <a role="button" class="navbar-burger burger" aria-label="menu" aria-expanded="false" data-target="navbarMenu" id="navbar-burger">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </a>
+        </div>
+
+        <div id="navbarMenu" class="navbar-menu">
+            <div class="navbar-start">
+                <a class="navbar-item" href="../index.html#home">
+                    <span class="icon">
+                        <i class="fas fa-home"></i>
+                    </span>
+                    <span>Home</span>
+                </a>
+                <a class="navbar-item" href="dashboard-pet-owner.html">
+                    <span class="icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </span>
+                    <span>Dashboard</span>
+                </a>
+                <a class="navbar-item" href="community.html">
+                    <span class="icon">
+                        <i class="fas fa-users"></i>
+                    </span>
+                    <span>Community</span>
+                </a>
+            </div>
+
+            <div class="navbar-end" id="navbar-auth">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Spacer for fixed navbar -->
+    <div class="navbar-spacer"></div>
+
+    <!-- Header -->
+    <section class="hero is-info">
+        <div class="hero-body">
+            <div class="container">
+                <div class="columns is-vcentered">
+                    <div class="column">
+                        <h1 class="title is-2">
+                            <span class="icon is-large">
+                                <i class="fas fa-cut"></i>
+                            </span>
+                            Find Pet Groomers
+                        </h1>
+                        <p class="subtitle is-4">Discover professional pet grooming services near you</p>
+                    </div>
+                    <div class="column is-narrow">
+                        <div class="buttons">
+                            <button class="button is-white is-outlined is-large" onclick="getCurrentLocation()">
+                                <span class="icon">
+                                    <i class="fas fa-location-arrow"></i>
+                                </span>
+                                <span>Use My Location</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="section">
+        <div class="container">
+            <div class="search-controls">
+                <div class="columns">
+                    <div class="column is-4">
+                        <div class="field location-input">
+                            <label class="label">Your Location</label>
+                            <div class="control has-icons-left">
+                                <input class="input is-medium" type="text" id="locationInput" placeholder="Enter city, address, or ZIP code" oninput="handleLocationInput()">
+                                <span class="icon is-small is-left">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </span>
+                            </div>
+                            <div class="location-suggestions" id="locationSuggestions" style="display: none;">
+                                <!-- Location suggestions will appear here -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column is-3">
+                        <div class="field">
+                            <label class="label">Distance</label>
+                            <div class="control">
+                                <div class="select is-fullwidth is-medium">
+                                    <select id="distanceFilter" onchange="filterGroomers()">
+                                        <option value="5">Within 5 miles</option>
+                                        <option value="10">Within 10 miles</option>
+                                        <option value="25" selected>Within 25 miles</option>
+                                        <option value="50">Within 50 miles</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column is-3">
+                        <div class="field">
+                            <label class="label">Services</label>
+                            <div class="control">
+                                <div class="select is-fullwidth is-medium">
+                                    <select id="serviceFilter" onchange="filterGroomers()">
+                                        <option value="all">All Services</option>
+                                        <option value="full-grooming">Full Grooming</option>
+                                        <option value="bath-brush">Bath & Brush</option>
+                                        <option value="nail-trimming">Nail Trimming</option>
+                                        <option value="dental-care">Dental Care</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column is-2">
+                        <div class="field">
+                            <label class="label">&nbsp;</label>
+                            <div class="control">
+                                <button class="button is-primary is-medium is-fullwidth" onclick="searchGroomers()">
+                                    <span class="icon">
+                                        <i class="fas fa-search"></i>
+                                    </span>
+                                    <span>Search</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="columns">
+                <!-- Filters Sidebar -->
+                <div class="column is-3">
+                    <div class="box">
+                        <h3 class="title is-5">
+                            <span class="icon">
+                                <i class="fas fa-filter"></i>
+                            </span>
+                            Filters
+                        </h3>
+                        
+                        <!-- Rating Filter -->
+                        <div class="field">
+                            <label class="label">Minimum Rating</label>
+                            <div class="control">
+                                <div class="select is-fullwidth">
+                                    <select id="ratingFilter" onchange="filterGroomers()">
+                                        <option value="0">Any Rating</option>
+                                        <option value="3">3+ Stars</option>
+                                        <option value="4">4+ Stars</option>
+                                        <option value="4.5">4.5+ Stars</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Price Range Filter -->
+                        <div class="field">
+                            <label class="label">Price Range</label>
+                            <div class="control">
+                                <div class="select is-fullwidth">
+                                    <select id="priceFilter" onchange="filterGroomers()">
+                                        <option value="all">All Prices</option>
+                                        <option value="budget">$ (Under $50)</option>
+                                        <option value="moderate">$$ ($50 - $100)</option>
+                                        <option value="premium">$$$ ($100+)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Availability Filter -->
+                        <div class="field">
+                            <label class="label">Availability</label>
+                            <div class="control">
+                                <label class="checkbox">
+                                    <input type="checkbox" id="availableToday" onchange="filterGroomers()">
+                                    Available Today
+                                </label>
+                            </div>
+                            <div class="control">
+                                <label class="checkbox">
+                                    <input type="checkbox" id="weekendAvailable" onchange="filterGroomers()">
+                                    Weekend Available
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map -->
+                    <div class="box">
+                        <h3 class="title is-5">
+                            <span class="icon">
+                                <i class="fas fa-map"></i>
+                            </span>
+                            Map View
+                        </h3>
+                        <div class="map-container">
+                            <div class="has-text-centered">
+                                <span class="icon is-large has-text-grey">
+                                    <i class="fas fa-map fa-3x"></i>
+                                </span>
+                                <p class="has-text-grey">Interactive map will show here</p>
+                                <small class="has-text-grey">Showing groomers near your location</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div class="column is-9">
+                    <div class="level">
+                        <div class="level-left">
+                            <div class="level-item">
+                                <h2 class="title is-4">
+                                    <span id="resultsCount">12</span> Groomers Found
+                                </h2>
+                            </div>
+                        </div>
+                        <div class="level-right">
+                            <div class="level-item">
+                                <div class="field has-addons">
+                                    <div class="control">
+                                        <span class="select">
+                                            <select id="sortBy" onchange="sortGroomers()">
+                                                <option value="distance">Sort by Distance</option>
+                                                <option value="rating">Sort by Rating</option>
+                                                <option value="price">Sort by Price</option>
+                                                <option value="availability">Sort by Availability</option>
+                                            </select>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Groomers List -->
+                    <div id="groomersList">
+                        <!-- Groomers will be dynamically loaded here -->
+                    </div>
+
+                    <!-- Load More -->
+                    <div class="has-text-centered mt-5">
+                        <button class="button is-primary is-outlined" id="loadMoreBtn" onclick="loadMoreGroomers()">
+                            <span class="icon">
+                                <i class="fas fa-sync"></i>
+                            </span>
+                            <span>Load More Groomers</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-background" onclick="closeModal('bookingModal')"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">Book Grooming Appointment</p>
+                <button class="delete" onclick="closeModal('bookingModal')"></button>
+            </header>
+            <section class="modal-card-body">
+                <div id="selectedGroomerInfo">
+                    <!-- Selected groomer info will be displayed here -->
+                </div>
+                
+                <form id="bookingForm">
+                    <div class="columns">
+                        <div class="column">
+                            <div class="field">
+                                <label class="label">Select Pet</label>
+                                <div class="control">
+                                    <div class="select is-fullwidth">
+                                        <select id="petSelect" required>
+                                            <option value="">Choose your pet</option>
+                                            <option value="1">Buddy (Dog)</option>
+                                            <option value="2">Luna (Cat)</option>
+                                            <option value="3">Charlie (Rabbit)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column">
+                            <div class="field">
+                                <label class="label">Service</label>
+                                <div class="control">
+                                    <div class="select is-fullwidth">
+                                        <select id="serviceSelect" required>
+                                            <option value="">Choose service</option>
+                                            <!-- Will be populated based on selected groomer -->
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="columns">
+                        <div class="column">
+                            <div class="field">
+                                <label class="label">Preferred Date</label>
+                                <div class="control">
+                                    <input class="input" type="date" id="appointmentDate" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column">
+                            <div class="field">
+                                <label class="label">Preferred Time</label>
+                                <div class="control">
+                                    <div class="select is-fullwidth">
+                                        <select id="appointmentTime" required>
+                                            <option value="">Choose time</option>
+                                            <option value="09:00">9:00 AM</option>
+                                            <option value="10:00">10:00 AM</option>
+                                            <option value="11:00">11:00 AM</option>
+                                            <option value="14:00">2:00 PM</option>
+                                            <option value="15:00">3:00 PM</option>
+                                            <option value="16:00">4:00 PM</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label">Special Instructions</label>
+                        <div class="control">
+                            <textarea class="textarea" id="specialInstructions" placeholder="Any special care instructions for your pet..."></textarea>
+                        </div>
+                    </div>
+                </form>
+            </section>
+            <footer class="modal-card-foot">
+                <button class="button is-success" onclick="confirmBooking()">Book Appointment</button>
+                <button class="button" onclick="closeModal('bookingModal')">Cancel</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="content has-text-centered">
+            <div class="container">
+                <div class="columns">
+                    <div class="column is-4">
+                        <h4 class="title is-5">PetConnect</h4>
+                        <p>Your trusted platform for comprehensive pet care services.</p>
+                    </div>
+                    <div class="column is-4">
+                        <h4 class="title is-5">Quick Links</h4>
+                        <ul>
+                            <li><a href="../index.html#home">Home</a></li>
+                            <li><a href="dashboard-pet-owner.html">Dashboard</a></li>
+                            <li><a href="community.html">Community</a></li>
+                        </ul>
+                    </div>
+                    <div class="column is-4">
+                        <h4 class="title is-5">Contact</h4>
+                        <p>Email: info@petconnect.com</p>
+                        <p>Phone: (555) 123-4567</p>
+                    </div>
+                </div>
+                <hr>
+                <p>&copy; 2024 PetConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/find-groomers.js"></script>
+</body>
+</html>

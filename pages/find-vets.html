@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Veterinarians - PetConnect</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        .vet-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .vet-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .rating-stars {
+            color: #ffdd57;
+        }
+
+        .distance-badge {
+            background: linear-gradient(45deg, #48c78e, #00a8b9);
+            color: white;
+        }
+
+        .specialty-tag {
+            margin: 0.2rem;
+        }
+
+        .map-container {
+            height: 300px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-controls {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .location-input {
+            position: relative;
+        }
+
+        .location-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #dbdbdb;
+            border-top: none;
+            border-radius: 0 0 4px 4px;
+            z-index: 100;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .suggestion-item {
+            padding: 0.75rem;
+            cursor: pointer;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .suggestion-item:hover {
+            background: #f5f5f5;
+        }
+
+        .emergency-badge {
+            background: #f14668;
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar is-primary is-fixed-top" role="navigation" aria-label="main navigation" id="navbar">
+        <div class="navbar-brand">
+            <a class="navbar-item" href="../index.html">
+                <span class="icon">
+                    <img src="../assets/images/logo.png" alt="PetConnect" width="200">
+                </span>
+            </a>
+            <a role="button" class="navbar-burger burger" aria-label="menu" aria-expanded="false"
+                data-target="navbarMenu" id="navbar-burger">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </a>
+        </div>
+
+        <div id="navbarMenu" class="navbar-menu">
+            <div class="navbar-start">
+                <a class="navbar-item" href="../index.html#home">
+                    <span class="icon">
+                        <i class="fas fa-home"></i>
+                    </span>
+                    <span>Home</span>
+                </a>
+                <a class="navbar-item" href="dashboard-pet-owner.html">
+                    <span class="icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </span>
+                    <span>Dashboard</span>
+                </a>
+                <a class="navbar-item" href="community.html">
+                    <span class="icon">
+                        <i class="fas fa-users"></i>
+                    </span>
+                    <span>Community</span>
+                </a>
+            </div>
+
+            <div class="navbar-end" id="navbar-auth">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Spacer for fixed navbar -->
+    <div class="navbar-spacer"></div>
+
+    <!-- Header -->
+    <section class="hero is-success">
+        <div class="hero-body">
+            <div class="container">
+                <div class="columns is-vcentered">
+                    <div class="column">
+                        <h1 class="title is-2">
+                            <span class="icon is-large">
+                                <i class="fas fa-stethoscope"></i>
+                            </span>
+                            Find Veterinarians
+                        </h1>
+                        <p class="subtitle is-4">Connect with trusted veterinary professionals near you</p>
+                    </div>
+                    <div class="column is-narrow">
+                        <div class="buttons">
+                            <button class="button is-white is-outlined is-large" onclick="getCurrentLocation()">
+                                <span class="icon">
+                                    <i class="fas fa-location-arrow"></i>
+                                </span>
+                                <span>Use My Location</span>
+                            </button>
+                            <button class="button is-danger is-large" onclick="findEmergencyVets()">
+                                <span class="icon">
+                                    <i class="fas fa-ambulance"></i>
+                                </span>
+                                <span>Emergency</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="section">
+        <div class="container">
+            <div class="search-controls">
+                <div class="columns">
+                    <div class="column is-4">
+                        <div class="field location-input">
+                            <label class="label">Your Location</label>
+                            <div class="control has-icons-left">
+                                <input class="input is-medium" type="text" id="locationInput"
+                                    placeholder="Enter city, address, or ZIP code" oninput="handleLocationInput()">
+                                <span class="icon is-small is-left">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </span>
+                            </div>
+                            <div class="location-suggestions" id="locationSuggestions" style="display: none;">
+                                <!-- Location suggestions will appear here -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column is-3">
+                        <div class="field">
+                            <label class="label">Distance</label>
+                            <div class="control">
+                                <div class="select is-fullwidth is-medium">
+                                    <select id="distanceFilter" onchange="filterVets()">
+                                        <option value="5">Within 5 miles</option>
+                                        <option value="10">Within 10 miles</option>
+                                        <option value="25" selected>Within 25 miles</option>
+                                        <option value="50">Within 50 miles</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column is-3">
+                        <div class="field">
+                            <label class="label">Specialty</label>
+                            <div class="control">
+                                <div class="select is-fullwidth is-medium">
+                                    <select id="specialtyFilter" onchange="filterVets()">
+                                        <option value="all">All Specialties</option>
+                                        <option value="general">General Practice</option>
+                                        <option value="surgery">Surgery</option>
+                                        <option value="emergency">Emergency Care</option>
+                                        <option value="exotic">Exotic Animals</option>
+                                        <option value="cardiology">Cardiology</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column is-2">
+                        <div class="field">
+                            <label class="label">&nbsp;</label>
+                            <div class="control">
+                                <button class="button is-success is-medium is-fullwidth" onclick="searchVets()">
+                                    <span class="icon">
+                                        <i class="fas fa-search"></i>
+                                    </span>
+                                    <span>Search</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="columns">
+                <!-- Filters Sidebar -->
+                <div class="column is-3">
+                    <div class="box">
+                        <h3 class="title is-5">
+                            <span class="icon">
+                                <i class="fas fa-filter"></i>
+                            </span>
+                            Filters
+                        </h3>
+
+                        <!-- Rating Filter -->
+                        <div class="field">
+                            <label class="label">Minimum Rating</label>
+                            <div class="control">
+                                <div class="select is-fullwidth">
+                                    <select id="ratingFilter" onchange="filterVets()">
+                                        <option value="0">Any Rating</option>
+                                        <option value="3">3+ Stars</option>
+                                        <option value="4">4+ Stars</option>
+                                        <option value="4.5">4.5+ Stars</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Availability Filter -->
+                        <div class="field">
+                            <label class="label">Availability</label>
+                            <div class="control">
+                                <label class="checkbox">
+                                    <input type="checkbox" id="availableToday" onchange="filterVets()">
+                                    Available Today
+                                </label>
+                            </div>
+                            <div class="control">
+                                <label class="checkbox">
+                                    <input type="checkbox" id="weekendAvailable" onchange="filterVets()">
+                                    Weekend Available
+                                </label>
+                            </div>
+                            <div class="control">
+                                <label class="checkbox">
+                                    <input type="checkbox" id="emergencyOnly" onchange="filterVets()">
+                                    Emergency Services
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Insurance Filter -->
+                        <div class="field">
+                            <label class="label">Insurance Accepted</label>
+                            <div class="control">
+                                <label class="checkbox">
+                                    <input type="checkbox" id="acceptsInsurance" onchange="filterVets()">
+                                    Accepts Pet Insurance
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map -->
+                    <div class="box">
+                        <h3 class="title is-5">
+                            <span class="icon">
+                                <i class="fas fa-map"></i>
+                            </span>
+                            Map View
+                        </h3>
+                        <div class="map-container">
+                            <div class="has-text-centered">
+                                <span class="icon is-large has-text-grey">
+                                    <i class="fas fa-map fa-3x"></i>
+                                </span>
+                                <p class="has-text-grey">Interactive map will show here</p>
+                                <small class="has-text-grey">Showing veterinarians near your location</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div class="column is-9">
+                    <div class="level">
+                        <div class="level-left">
+                            <div class="level-item">
+                                <h2 class="title is-4">
+                                    <span id="resultsCount">8</span> Veterinarians Found
+                                </h2>
+                            </div>
+                        </div>
+                        <div class="level-right">
+                            <div class="level-item">
+                                <div class="field has-addons">
+                                    <div class="control">
+                                        <span class="select">
+                                            <select id="sortBy" onchange="sortVets()">
+                                                <option value="distance">Sort by Distance</option>
+                                                <option value="rating">Sort by Rating</option>
+                                                <option value="availability">Sort by Availability</option>
+                                                <option value="emergency">Emergency First</option>
+                                            </select>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vets List -->
+                    <div id="vetsList">
+                        <!-- Vets will be dynamically loaded here -->
+                    </div>
+
+                    <!-- Load More -->
+                    <div class="has-text-centered mt-5">
+                        <button class="button is-success is-outlined" id="loadMoreBtn" onclick="loadMoreVets()">
+                            <span class="icon">
+                                <i class="fas fa-sync"></i>
+                            </span>
+                            <span>Load More Veterinarians</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-background" onclick="closeModal('bookingModal')"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">Book Veterinary Appointment</p>
+                <button class="delete" onclick="closeModal('bookingModal')"></button>
+            </header>
+            <section class="modal-card-body">
+                <div id="selectedVetInfo">
+                    <!-- Selected vet info will be displayed here -->
+                </div>
+
+                <form id="bookingForm">
+                    <div class="columns">
+                        <div class="column">
+                            <div class="field">
+                                <label class="label">Select Pet</label>
+                                <div class="control">
+                                    <div class="select is-fullwidth">
+                                        <select id="petSelect" required>
+                                            <option value="">Choose your pet</option>
+                                            <option value="1">Buddy (Dog)</option>
+                                            <option value="2">Luna (Cat)</option>
+                                            <option value="3">Charlie (Rabbit)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column">
+                            <div class="field">
+                                <label class="label">Appointment Type</label>
+                                <div class="control">
+                                    <div class="select is-fullwidth">
+                                        <select id="appointmentType" required>
+                                            <option value="">Choose appointment type</option>
+                                            <option value="checkup">General Checkup</option>
+                                            <option value="vaccination">Vaccination</option>
+                                            <option value="emergency">Emergency Visit</option>
+                                            <option value="consultation">Consultation</option>
+                                            <option value="surgery">Surgery Consultation</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="columns">
+                        <div class="column">
+                            <div class="field">
+                                <label class="label">Preferred Date</label>
+                                <div class="control">
+                                    <input class="input" type="date" id="appointmentDate" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column">
+                            <div class="field">
+                                <label class="label">Preferred Time</label>
+                                <div class="control">
+                                    <div class="select is-fullwidth">
+                                        <select id="appointmentTime" required>
+                                            <option value="">Choose time</option>
+                                            <option value="08:00">8:00 AM</option>
+                                            <option value="09:00">9:00 AM</option>
+                                            <option value="10:00">10:00 AM</option>
+                                            <option value="11:00">11:00 AM</option>
+                                            <option value="14:00">2:00 PM</option>
+                                            <option value="15:00">3:00 PM</option>
+                                            <option value="16:00">4:00 PM</option>
+                                            <option value="17:00">5:00 PM</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label">Reason for Visit</label>
+                        <div class="control">
+                            <textarea class="textarea" id="visitReason"
+                                placeholder="Please describe your pet's symptoms or the reason for this visit..."
+                                required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label">Insurance Information (Optional)</label>
+                        <div class="control">
+                            <input class="input" type="text" id="insuranceInfo"
+                                placeholder="Insurance provider and policy number">
+                        </div>
+                    </div>
+                </form>
+            </section>
+            <footer class="modal-card-foot">
+                <button class="button is-success" onclick="confirmBooking()">Book Appointment</button>
+                <button class="button" onclick="closeModal('bookingModal')">Cancel</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="content has-text-centered">
+            <div class="container">
+                <div class="columns">
+                    <div class="column is-4">
+                        <h4 class="title is-5">PetConnect</h4>
+                        <p>Your trusted platform for comprehensive pet care services.</p>
+                    </div>
+                    <div class="column is-4">
+                        <h4 class="title is-5">Quick Links</h4>
+                        <ul>
+                            <li><a href="../index.html#home">Home</a></li>
+                            <li><a href="dashboard-pet-owner.html">Dashboard</a></li>
+                            <li><a href="community.html">Community</a></li>
+                        </ul>
+                    </div>
+                    <div class="column is-4">
+                        <h4 class="title is-5">Contact</h4>
+                        <p>Email: info@petconnect.com</p>
+                        <p>Phone: (555) 123-4567</p>
+                    </div>
+                </div>
+                <hr>
+                <p>&copy; 2024 PetConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/find-vets.js"></script>
+</body>
+
+</html>

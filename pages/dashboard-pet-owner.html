@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Owner Dashboard - PetConnect</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar is-primary is-fixed-top" role="navigation" aria-label="main navigation" id="navbar">
+        <div class="navbar-brand">
+            <a class="navbar-item" href="../index.html">
+                <span class="icon">
+                    <img src="../assets/images/logo.png" alt="PetConnect" width="200">
+                </span>
+            </a>
+            <a role="button" class="navbar-burger burger" aria-label="menu" aria-expanded="false" data-target="navbarMenu" id="navbar-burger">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </a>
+        </div>
+
+        <div id="navbarMenu" class="navbar-menu">
+            <div class="navbar-start">
+                <a class="navbar-item is-active" href="dashboard-pet-owner.html">
+                    <span class="icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </span>
+                    <span>Dashboard</span>
+                </a>
+                <a class="navbar-item" href="../index.html#home">
+                    <span class="icon">
+                        <i class="fas fa-home"></i>
+                    </span>
+                    <span>Home</span>
+                </a>
+            </div>
+
+            <div class="navbar-end" id="navbar-auth">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Spacer for fixed navbar -->
+    <div class="navbar-spacer"></div>
+
+    <!-- Dashboard Header -->
+    <section class="hero is-primary is-medium">
+        <div class="hero-body">
+            <div class="container">
+                <div class="columns is-vcentered">
+                    <div class="column">
+                        <h1 class="title is-2">
+                            <span class="icon is-large">
+                                <i class="fas fa-heart"></i>
+                            </span>
+                            Pet Owner Dashboard
+                        </h1>
+                        <p class="subtitle is-4">Manage your pets and book services</p>
+                    </div>
+                    <div class="column is-narrow">
+                        <div class="has-text-centered">
+                            <p class="heading">Total Pets</p>
+                            <p class="title is-3" id="totalPets">3</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Dashboard Content -->
+    <section class="section">
+        <div class="container">
+            <!-- Quick Actions -->
+            <div class="columns">
+                <div class="column">
+                    <div class="box">
+                        <div class="level">
+                            <div class="level-left">
+                                <div class="level-item">
+                                    <div>
+                                        <p class="title is-4 mb-5">Quick Actions</p>
+                                        
+                                        <p class="subtitle is-6">Manage your pets and appointments</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="buttons">
+                            <button class="button is-primary" onclick="showAddPetModal()">
+                                <span class="icon">
+                                    <i class="fas fa-plus"></i>
+                                </span>
+                                <span>Add New Pet</span>
+                            </button>
+                        <div class="buttons">
+                            <button class="button is-primary is-fullwidth mb-2" onclick="window.location.href='find-vets.html'">
+                                <span class="icon">
+                                    <i class="fas fa-stethoscope"></i>
+                                </span>
+                                <span>Find Veterinarians</span>
+                            </button>
+                            <button class="button is-info is-fullwidth mb-2" onclick="window.location.href='find-groomers.html'">
+                                <span class="icon">
+                                    <i class="fas fa-cut"></i>
+                                </span>
+                                <span>Find Groomers</span>
+                            </button>
+                            <button class="button is-warning is-fullwidth" onclick="window.location.href='find-trainers.html'">
+                                <span class="icon">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </span>
+                                <span>Find Trainers</span>
+                            </button>
+                        </div>
+                            <a class="button is-success mx-3" href="./community.html">
+                                <span class="icon">
+                                    <i class="fas fa-users"></i>
+                                </span>
+                                <span>Pet Community</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Tabs -->
+            <div class="tabs is-centered is-boxed">
+                <ul>
+                    <li class="is-active" data-tab="pets">
+                        <a>
+                            <span class="icon is-small"><i class="fas fa-heart"></i></span>
+                            <span>My Pets</span>
+                        </a>
+                    </li>
+                    <li data-tab="appointments">
+                        <a>
+                            <span class="icon is-small"><i class="fas fa-calendar-alt"></i></span>
+                            <span>Appointments</span>
+                        </a>
+                    </li>
+                    <li data-tab="services">
+                        <a>
+                            <span class="icon is-small"><i class="fas fa-briefcase"></i></span>
+                            <span>Services</span>
+                        </a>
+                    </li>
+                    <li data-tab="community">
+                        <a>
+                            <span class="icon is-small"><i class="fas fa-comments"></i></span>
+                            <span>Community</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+                <!-- My Pets Tab -->
+                <div id="pets-tab" class="tab-pane is-active">
+                    <div class="columns is-multiline" id="petsContainer">
+                        <!-- Pet cards will be generated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Appointments Tab -->
+                <div id="appointments-tab" class="tab-pane" style="display: none;">
+                    <div class="columns">
+                        <div class="column is-8">
+                            <div class="box">
+                                <h3 class="title is-4">Upcoming Appointments</h3>
+                                <div id="appointmentsContainer">
+                                    <!-- Appointments will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column is-4">
+                            <div class="box">
+                                <h4 class="title is-5">Calendar</h4>
+                                <div class="calendar-widget">
+                                    <p class="has-text-centered">
+                                        <span class="icon is-large">
+                                            <i class="fas fa-calendar-alt fa-3x"></i>
+                                        </span>
+                                    </p>
+                                    <p class="has-text-centered">Calendar integration coming soon!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Services Tab -->
+                <div id="services-tab" class="tab-pane" style="display: none;">
+                    <div class="columns is-multiline">
+                        <div class="column is-4">
+                            <div class="card">
+                                <div class="card-content has-text-centered">
+                                    <div class="mb-4">
+                                        <i class="fas fa-stethoscope fa-3x has-text-primary"></i>
+                                    </div>
+                                    <h4 class="title is-5">Veterinary Care</h4>
+                                    <p>Find certified veterinarians for checkups, vaccinations, and emergency care.</p>
+                                    <div class="mt-4">
+                                        <button class="button is-primary is-fullwidth" onclick="findVets()">
+                                            Find Vets
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column is-4">
+                            <div class="card">
+                                <div class="card-content has-text-centered">
+                                    <div class="mb-4">
+                                        <i class="fas fa-cut fa-3x has-text-info"></i>
+                                    </div>
+                                    <h4 class="title is-5">Grooming Services</h4>
+                                    <p>Professional grooming services to keep your pets clean and healthy.</p>
+                                    <div class="mt-4">
+                                        <button class="button is-info is-fullwidth" onclick="findGroomers()">
+                                            Find Groomers
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column is-4">
+                            <div class="card">
+                                <div class="card-content has-text-centered">
+                                    <div class="mb-4">
+                                        <i class="fas fa-graduation-cap fa-3x has-text-success"></i>
+                                    </div>
+                                    <h4 class="title is-5">Training Services</h4>
+                                    <p>Professional pet training services for better behavior and obedience.</p>
+                                    <div class="mt-4">
+                                        <button class="button is-success is-fullwidth" onclick="findTrainers()">
+                                            Find Trainers
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Community Tab -->
+                <div id="community-tab" class="tab-pane" style="display: none;">
+                    <div class="columns">
+                        <div class="column is-8">
+                            <div class="box">
+                                <h3 class="title is-4">Pet Community Feed</h3>
+                                <div id="communityFeed">
+                                    <!-- Community posts will be populated by JavaScript -->
+                                </div>
+                                <div class="field">
+                                    <div class="control">
+                                        <textarea class="textarea" placeholder="Share something about your pet..." id="newPostText"></textarea>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <div class="control">
+                                        <button class="button is-primary" onclick="createPost()">
+                                            <span class="icon">
+                                                <i class="fas fa-paper-plane"></i>
+                                            </span>
+                                            <span>Share Post</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column is-4">
+                            <div class="box">
+                                <h4 class="title is-5">Community Stats</h4>
+                                <div class="content">
+                                    <div class="level">
+                                        <div class="level-left">
+                                            <span>Total Members:</span>
+                                        </div>
+                                        <div class="level-right">
+                                            <strong>1,247</strong>
+                                        </div>
+                                    </div>
+                                    <div class="level">
+                                        <div class="level-left">
+                                            <span>Active Today:</span>
+                                        </div>
+                                        <div class="level-right">
+                                            <strong>89</strong>
+                                        </div>
+                                    </div>
+                                    <div class="level">
+                                        <div class="level-left">
+                                            <span>Your Posts:</span>
+                                        </div>
+                                        <div class="level-right">
+                                            <strong>5</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Pet Modal -->
+    <div class="modal" id="addPetModal">
+        <div class="modal-background" onclick="closeModal('addPetModal')"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">Add New Pet</p>
+                <button class="delete" onclick="closeModal('addPetModal')"></button>
+            </header>
+            <section class="modal-card-body">
+                <form id="addPetForm">
+                    <div class="field">
+                        <label class="label">Pet Name</label>
+                        <div class="control">
+                            <input class="input" type="text" id="petName" placeholder="Enter pet name" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">Species</label>
+                        <div class="control">
+                            <div class="select is-fullwidth">
+                                <select id="petSpecies" required>
+                                    <option value="">Select species</option>
+                                    <option value="dog">Dog</option>
+                                    <option value="cat">Cat</option>
+                                    <option value="bird">Bird</option>
+                                    <option value="rabbit">Rabbit</option>
+                                    <option value="hamster">Hamster</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">Breed</label>
+                        <div class="control">
+                            <input class="input" type="text" id="petBreed" placeholder="Enter breed">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">Age</label>
+                        <div class="control">
+                            <input class="input" type="number" id="petAge" placeholder="Age in years" min="0" max="30">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">Gender</label>
+                        <div class="control">
+                            <div class="select is-fullwidth">
+                                <select id="petGender">
+                                    <option value="">Select gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </section>
+            <footer class="modal-card-foot">
+                <button class="button is-success" onclick="addPet()">Add Pet</button>
+                <button class="button" onclick="closeModal('addPetModal')">Cancel</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Book Appointment Modal -->
+    <div class="modal" id="bookAppointmentModal">
+        <div class="modal-background" onclick="closeModal('bookAppointmentModal')"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">Book Appointment</p>
+                <button class="delete" onclick="closeModal('bookAppointmentModal')"></button>
+            </header>
+            <section class="modal-card-body">
+                <form id="bookAppointmentForm">
+                    <div class="field">
+                        <label class="label">Select Pet</label>
+                        <div class="control">
+                            <div class="select is-fullwidth">
+                                <select id="appointmentPet" required>
+                                    <!-- Will be populated by JavaScript -->
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">Service Type</label>
+                        <div class="control">
+                            <div class="select is-fullwidth">
+                                <select id="serviceType" required>
+                                    <option value="">Select service</option>
+                                    <option value="vet">Veterinary Care</option>
+                                    <option value="grooming">Grooming</option>
+                                    <option value="training">Training</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">Preferred Date</label>
+                        <div class="control">
+                            <input class="input" type="date" id="appointmentDate" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">Preferred Time</label>
+                        <div class="control">
+                            <input class="input" type="time" id="appointmentTime" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label class="label">Notes</label>
+                        <div class="control">
+                            <textarea class="textarea" id="appointmentNotes" placeholder="Any special notes or requirements"></textarea>
+                        </div>
+                    </div>
+                </form>
+            </section>
+            <footer class="modal-card-foot">
+                <button class="button is-success" onclick="bookAppointment()">Book Appointment</button>
+                <button class="button" onclick="closeModal('bookAppointmentModal')">Cancel</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="content has-text-centered">
+            <div class="container">
+                <div class="columns">
+                    <div class="column is-4">
+                        <h4 class="title is-5">PetConnect</h4>
+                        <p>Your trusted platform for comprehensive pet care services.</p>
+                    </div>
+                    <div class="column is-4">
+                        <h4 class="title is-5">Quick Links</h4>
+                        <ul>
+                            <li><a href="../index.html#home">Home</a></li>
+                            <li><a href="../index.html#about">About</a></li>
+                            <li><a href="../index.html#services">Services</a></li>
+                            <li><a href="register.html">Register</a></li>
+                        </ul>
+                    </div>
+                    <div class="column is-4">
+                        <h4 class="title is-5">Contact</h4>
+                        <p>Email: info@petconnect.com</p>
+                        <p>Phone: (555) 123-4567</p>
+                    </div>
+                </div>
+                <hr>
+                <p>&copy; 2024 PetConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/dashboard-pet-owner.js"></script>
+</body>
+</html>

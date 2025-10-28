@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Community - PetConnect</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        .post-card {
+            transition: transform 0.2s ease;
+        }
+
+        .post-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .post-image {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .post-meta {
+            font-size: 0.875rem;
+            color: #7a7a7a;
+        }
+
+        .comment-section {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .comment {
+            border-left: 3px solid #00d1b2;
+            padding-left: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .urgent {
+            border-left: 3px solid #ff3860 !important;
+        }
+
+        .adoption {
+            border-left: 3px solid #ffdd57 !important;
+        }
+
+        .general {
+            border-left: 3px solid #00d1b2 !important;
+        }
+
+        .chat-bubble {
+            max-width: 70%;
+            margin-bottom: 1rem;
+        }
+
+        .chat-bubble.own {
+            margin-left: auto;
+            background-color: #00d1b2;
+            color: white;
+        }
+
+        .chat-bubble.other {
+            margin-right: auto;
+            background-color: #f5f5f5;
+        }
+
+        .chat-container {
+            height: 400px;
+            overflow-y: auto;
+            padding: 1rem;
+            border: 1px solid #dbdbdb;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar is-primary is-fixed-top" role="navigation" aria-label="main navigation" id="navbar">
+        <div class="navbar-brand">
+            <a class="navbar-item" href="../index.html">
+                <span class="icon">
+                    <img src="../assets/images/logo.png" alt="PetConnect" width="200">
+                </span>
+            </a>
+            <a role="button" class="navbar-burger burger" aria-label="menu" aria-expanded="false"
+                data-target="navbarMenu" id="navbar-burger">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </a>
+        </div>
+
+        <div id="navbarMenu" class="navbar-menu">
+            <div class="navbar-start">
+                <a class="navbar-item" href="../index.html#home">
+                    <span class="icon">
+                        <i class="fas fa-home"></i>
+                    </span>
+                    <span>Home</span>
+                </a>
+                <a class="navbar-item" href="../index.html#about">
+                    <span class="icon">
+                        <i class="fas fa-info-circle"></i>
+                    </span>
+                    <span>About</span>
+                </a>
+                <a class="navbar-item" href="../index.html#services">
+                    <span class="icon">
+                        <i class="fas fa-briefcase"></i>
+                    </span>
+                    <span>Services</span>
+                </a>
+                <a class="navbar-item is-active" href="community.html">
+                    <span class="icon">
+                        <i class="fas fa-users"></i>
+                    </span>
+                    <span>Community</span>
+                </a>
+            </div>
+
+            <div class="navbar-end" id="navbar-auth">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Spacer for fixed navbar -->
+    <div class="navbar-spacer"></div>
+
+    <!-- Community Header -->
+    <section class="hero is-light">
+        <div class="hero-body">
+            <div class="container">
+                <div class="columns is-vcentered">
+                    <div class="column">
+                        <h1 class="title is-2">
+                            <span class="icon">
+                                <i class="fas fa-users"></i>
+                            </span>
+                            Pet Community
+                        </h1>
+                        <p class="subtitle is-4">Connect with fellow pet owners, share experiences, and help each other
+                        </p>
+                    </div>
+                    <div class="column is-narrow">
+                        <button class="button is-primary is-large" onclick="showCreatePostModal()">
+                            <span class="icon">
+                                <i class="fas fa-plus"></i>
+                            </span>
+                            <span>Create Post</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Content -->
+    <section class="section">
+        <div class="container">
+            <div class="columns">
+                <!-- Sidebar -->
+                <div class="column is-3">
+                    <!-- Filter Options -->
+                    <div class="box">
+                        <h3 class="title is-5">
+                            <span class="icon">
+                                <i class="fas fa-filter"></i>
+                            </span>
+                            Filter Posts
+                        </h3>
+                        <div class="field">
+                            <div class="control">
+                                <div class="select is-fullwidth">
+                                    <select id="postFilter" onchange="filterPosts()">
+                                        <option value="all">All Posts</option>
+                                        <option value="lost">Lost Pets</option>
+                                        <option value="found">Found Pets</option>
+                                        <option value="adoption">Adoption</option>
+                                        <option value="general">General</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="control">
+                                <input class="input" type="text" id="searchInput" placeholder="Search posts..."
+                                    oninput="searchPosts()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Community Stats -->
+                    <div class="box">
+                        <h3 class="title is-5">
+                            <span class="icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </span>
+                            Community Stats
+                        </h3>
+                        <div class="content">
+                            <p><strong>Total Posts:</strong> <span id="totalPosts">0</span></p>
+                            <p><strong>Lost Pets:</strong> <span id="lostPets">0</span></p>
+                            <p><strong>Found Pets:</strong> <span id="foundPets">0</span></p>
+                            <p><strong>Adoptions:</strong> <span id="adoptionPosts">0</span></p>
+                            <p><strong>Active Users:</strong> <span id="activeUsers">127</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="box">
+                        <h3 class="title is-5">
+                            <span class="icon">
+                                <i class="fas fa-bolt"></i>
+                            </span>
+                            Quick Actions
+                        </h3>
+                        <div class="buttons">
+                            <button class="button is-danger is-fullwidth" onclick="showCreatePostModal('lost')">
+                                <span class="icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </span>
+                                <span>Report Lost Pet</span>
+                            </button>
+                            <button class="button is-success is-fullwidth" onclick="showCreatePostModal('found')">
+                                <span class="icon">
+                                    <i class="fas fa-search"></i>
+                                </span>
+                                <span>Report Found Pet</span>
+                            </button>
+                            <button class="button is-warning is-fullwidth" onclick="showCreatePostModal('adoption')">
+                                <span class="icon">
+                                    <i class="fas fa-heart"></i>
+                                </span>
+                                <span>Post for Adoption</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="column is-9">
+                    <!-- Posts Container -->
+                    <div id="postsContainer">
+                        <!-- Posts will be dynamically loaded here -->
+                    </div>
+
+                    <!-- Load More Button -->
+                    <div class="has-text-centered mt-5">
+                        <button class="button is-primary is-outlined" id="loadMoreBtn" onclick="loadMorePosts()">
+                            <span class="icon">
+                                <i class="fas fa-sync"></i>
+                            </span>
+                            <span>Load More Posts</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Create Post Modal -->
+    <div class="modal" id="createPostModal">
+        <div class="modal-background" onclick="closeModal('createPostModal')"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title">Create New Post</p>
+                <button class="delete" onclick="closeModal('createPostModal')"></button>
+            </header>
+            <section class="modal-card-body">
+                <form id="createPostForm">
+                    <div class="field">
+                        <label class="label">Post Type</label>
+                        <div class="control">
+                            <div class="select is-fullwidth">
+                                <select id="postType" required>
+                                    <option value="">Select post type</option>
+                                    <option value="lost">Lost Pet</option>
+                                    <option value="found">Found Pet</option>
+                                    <option value="adoption">Pet for Adoption</option>
+                                    <option value="general">General Discussion</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label">Title</label>
+                        <div class="control">
+                            <input class="input" type="text" id="postTitle" placeholder="Enter post title" required>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label">Description</label>
+                        <div class="control">
+                            <textarea class="textarea" id="postDescription" placeholder="Describe your post..." rows="4"
+                                required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="field" id="petDetailsSection" style="display: none;">
+                        <label class="label">Pet Details</label>
+                        <div class="columns">
+                            <div class="column">
+                                <div class="field">
+                                    <label class="label is-small">Pet Name</label>
+                                    <div class="control">
+                                        <input class="input" type="text" id="petName" placeholder="Pet name">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="column">
+                                <div class="field">
+                                    <label class="label is-small">Pet Type</label>
+                                    <div class="control">
+                                        <div class="select is-fullwidth">
+                                            <select id="petType">
+                                                <option value="">Select pet type</option>
+                                                <option value="dog">Dog</option>
+                                                <option value="cat">Cat</option>
+                                                <option value="bird">Bird</option>
+                                                <option value="rabbit">Rabbit</option>
+                                                <option value="other">Other</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="columns">
+                            <div class="column">
+                                <div class="field">
+                                    <label class="label is-small">Breed</label>
+                                    <div class="control">
+                                        <input class="input" type="text" id="petBreed" placeholder="Pet breed">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="column">
+                                <div class="field">
+                                    <label class="label is-small">Age</label>
+                                    <div class="control">
+                                        <input class="input" type="text" id="petAge" placeholder="Pet age">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field" id="locationSection" style="display: none;">
+                        <label class="label">Location</label>
+                        <div class="control">
+                            <input class="input" type="text" id="postLocation"
+                                placeholder="Where was the pet last seen/found?">
+                        </div>
+                    </div>
+
+                    <div class="field" id="contactSection" style="display: none;">
+                        <label class="label">Contact Information</label>
+                        <div class="control">
+                            <input class="input" type="text" id="contactInfo" placeholder="Phone number or email">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label">Upload Photo</label>
+                        <div class="file has-name">
+                            <label class="file-label">
+                                <input class="file-input" type="file" id="postImage" accept="image/*"
+                                    onchange="handleImageUpload(event)">
+                                <span class="file-cta">
+                                    <span class="file-icon">
+                                        <i class="fas fa-upload"></i>
+                                    </span>
+                                    <span class="file-label">
+                                        Choose a photo...
+                                    </span>
+                                </span>
+                                <span class="file-name" id="fileName">
+                                    No file selected
+                                </span>
+                            </label>
+                        </div>
+                        <div class="control mt-3" id="imagePreview" style="display: none;">
+                            <img id="previewImg" class="image"
+                                style="max-width: 200px; max-height: 200px; border-radius: 8px;">
+                        </div>
+                    </div>
+                </form>
+            </section>
+            <footer class="modal-card-foot">
+                <button class="button is-success" onclick="createPost()">Create Post</button>
+                <button class="button" onclick="closeModal('createPostModal')">Cancel</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Post Details Modal -->
+    <div class="modal" id="postDetailsModal">
+        <div class="modal-background" onclick="closeModal('postDetailsModal')"></div>
+        <div class="modal-card is-large">
+            <header class="modal-card-head">
+                <p class="modal-card-title" id="modalPostTitle">Post Details</p>
+                <button class="delete" onclick="closeModal('postDetailsModal')"></button>
+            </header>
+            <section class="modal-card-body">
+                <div class="columns">
+                    <div class="column is-8">
+                        <div id="modalPostContent">
+                            <!-- Post content will be loaded here -->
+                        </div>
+                    </div>
+                    <div class="column is-4">
+                        <div class="box">
+                            <h4 class="title is-5">
+                                <span class="icon">
+                                    <i class="fas fa-comments"></i>
+                                </span>
+                                Comments
+                            </h4>
+                            <div class="comment-section" id="commentsContainer">
+                                <!-- Comments will be loaded here -->
+                            </div>
+                            <div class="field has-addons mt-3">
+                                <div class="control is-expanded">
+                                    <input class="input" type="text" id="commentInput" placeholder="Add a comment...">
+                                </div>
+                                <div class="control">
+                                    <button class="button is-primary" onclick="addComment()">
+                                        <span class="icon">
+                                            <i class="fas fa-paper-plane"></i>
+                                        </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <footer class="modal-card-foot">
+                <button class="button is-primary" onclick="contactPoster()">
+                    <span class="icon">
+                        <i class="fas fa-envelope"></i>
+                    </span>
+                    <span>Contact Owner</span>
+                </button>
+                <button class="button" onclick="closeModal('postDetailsModal')">Close</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Chat Modal -->
+    <div class="modal" id="chatModal">
+        <div class="modal-background" onclick="closeModal('chatModal')"></div>
+        <div class="modal-card">
+            <header class="modal-card-head">
+                <p class="modal-card-title" id="chatTitle">Chat with User</p>
+                <button class="delete" onclick="closeModal('chatModal')"></button>
+            </header>
+            <section class="modal-card-body">
+                <div class="chat-container" id="chatContainer">
+                    <!-- Chat messages will be loaded here -->
+                </div>
+                <div class="field has-addons mt-3">
+                    <div class="control is-expanded">
+                        <input class="input" type="text" id="messageInput" placeholder="Type your message..."
+                            onkeypress="handleMessageKeypress(event)">
+                    </div>
+                    <div class="control">
+                        <button class="button is-primary" onclick="sendMessage()">
+                            <span class="icon">
+                                <i class="fas fa-paper-plane"></i>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="content has-text-centered">
+            <div class="container">
+                <div class="columns">
+                    <div class="column is-4">
+                        <h4 class="title is-5">PetConnect</h4>
+                        <p>Your trusted platform for comprehensive pet care services.</p>
+                    </div>
+                    <div class="column is-4">
+                        <h4 class="title is-5">Quick Links</h4>
+                        <ul>
+                            <li><a href="../index.html#home">Home</a></li>
+                            <li><a href="../index.html#about">About</a></li>
+                            <li><a href="../index.html#services">Services</a></li>
+                            <li><a href="community.html">Community</a></li>
+                        </ul>
+                    </div>
+                    <div class="column is-4">
+                        <h4 class="title is-5">Contact</h4>
+                        <p>Email: info@petconnect.com</p>
+                        <p>Phone: (555) 123-4567</p>
+                        <div class="social-icons mt-3">
+                            <a class="button is-small is-outlined" href="#">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            <a class="button is-small is-outlined" href="#">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a class="button is-small is-outlined" href="#">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <p>&copy; 2024 PetConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/app.js"></script>
+    <script src="../assets/js/community.js"></script>
+</body>
+
+</html>
